@@ -19,7 +19,7 @@ int main(int argc,char **argv)
 {
 	if(argc!=7){
 		printf("Argument Error!!!\n");
-		printf("1 : n, group size\n2 : r, resetting rate\n3 : k, spring constant\n4 : D, noise strength\n5 : Ens\n6 : run\n");
+		printf("1 : n, group size\n2 : r, resetting rate\n3 : k, spring constant\n4 : D, noise strength\n5 : MaxTimeStep\n6 : Ens\n");
 		return 0;
 	}
 	int N = atoi(argv[1]);
@@ -27,9 +27,11 @@ int main(int argc,char **argv)
 	r = atof(argv[2]);
 	k = atof(argv[3]);
 	D = atof(argv[4]);
-	int Ens = atoi(argv[5]);
-	int run = atoi(argv[6]);
+	int MAX_TIME = atoi(argv[5]);
+	int Ens = atoi(argv[6]);
+	MAX_TIME += 1;
 	//--------------
+
 
 	unsigned int Seed = time(NULL) + Ens;
 	const gsl_rng_type *MT;
@@ -40,19 +42,10 @@ int main(int argc,char **argv)
 	gsl_rng_set(random, Seed);
 
 
-	int i, Time, MAX_TIME;
+	int i, Time;
 	double dt = 0.01;
 	dt = 0.01;
 
-	MAX_TIME = 100000;
-	if(r < 1)
-		MAX_TIME = (int)(10000./r);
-	else if(r >= 10){
-		dt = (0.1/r);
-		MAX_TIME = (int)(1000*r);
-	}
-
-	MAX_TIME += 1;
 	double fluc_str = sqrt(2. * D * dt);
 
 	int *reset;
