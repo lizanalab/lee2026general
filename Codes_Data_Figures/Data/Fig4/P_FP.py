@@ -4,7 +4,8 @@ import scipy.special as sp
 import scipy.stats as st
 import matplotlib.pyplot as plt
 from tqdm import tqdm
-
+import sys
+import os
 #----------
 def Gumbel_pdf_safe(x, mu, beta):
     z = (x - mu) / beta
@@ -258,12 +259,17 @@ def get_pdf_evolution_reset_poisson(x0,tmax,dt,xgrid,params):
 	return sol
 
 #----------
-def generate_data():
+def generate_data(N):
 	#parameter setting
-	N = 10
+	N = int(sys.argv[1])
+
+	path = f"./Dist_N{N:d}"
+	if os.path.isdir(path) == False:
+		os.mkdir(path)
+
 	mu=0.0 #Potential Center
 	dt=0.010
-	tmax=dt*1000
+	tmax=dt*1500
 	x0=1.0 #Initial
 
 	k=1.0
@@ -309,7 +315,7 @@ def generate_data():
 
 		sol = get_pdf_evolution_reset_poisson(x0,tmax,dt,xgrid,params)
 		P = sol['P'][-1]
-		np.savetxt(f'./P_FP_r{r:.6e}_N{N:d}.txt', P)
+		np.savetxt(f'./Dist_N{N:d}/P_FP_r{r:.6e}_N{N:d}.txt', P)
 
 	del sol
 	return 
