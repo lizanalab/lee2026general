@@ -20,9 +20,9 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 int main(int argc,char **argv)
 {
-	if(argc!=7){
+	if(argc!=8){
 		printf("Argument Error!!!\n");
-		printf("1 : n, group size\n2 : r, resetting rate\n3 : k, spring constant\n4 : D, noise strength\n5 : MaxTimeStep\n6 : Ens\n");
+		printf("1 : n, group size\n2 : r, resetting rate\n3 : k, spring constant\n4 : D, noise strength\n5 : MaxTimeStep\n6 : time step size\n7 : Ens\n");
 		return 0;
 	}
 	int N = atoi(argv[1]);
@@ -31,7 +31,8 @@ int main(int argc,char **argv)
 	k = atof(argv[3]);
 	D = atof(argv[4]);
 	int MAX_TIME = atoi(argv[5]);
-	int Ens = atoi(argv[6]);
+	double dt = atof(argv[6]);
+	int Ens = atoi(argv[7]);
 	MAX_TIME += 1;
 	//--------------
 
@@ -45,8 +46,6 @@ int main(int argc,char **argv)
 
 	int check, reset_cnt=0, Time, prev_reset_time;
 
-
-	double dt = 0.01;
 	double fluc_str = sqrt(2. * D * dt / N);
 
 	int *reset;

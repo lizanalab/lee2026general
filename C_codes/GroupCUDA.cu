@@ -57,9 +57,9 @@ __global__ void OU(double dt, int N, double k, double fluc_str, double *x, unsig
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 int main(int argc,char **argv)
 {
-	if(argc!=7){
+	if(argc!=8){
 		printf("Argument Error!!!\n");
-		printf("1 : n, group size\n2 : r, resetting rate\n3 : k, spring constant\n4 : D, noise strength\n5 : MaxTimeStep\n6 : Ens\n");
+		printf("1 : n, group size\n2 : r, resetting rate\n3 : k, spring constant\n4 : D, noise strength\n5 : MaxTimeStep\n6 : time step size\n7 : Ens\n");
 		return 0;
 	}
 	int N = atoi(argv[1]);
@@ -68,7 +68,8 @@ int main(int argc,char **argv)
 	k = atof(argv[3]);
 	D = atof(argv[4]);
 	int MAX_TIME = atoi(argv[5]);
-	int Ens = atoi(argv[6]);
+	double dt = atof(argv[6]);
+	int Ens = atoi(argv[7]);
 	MAX_TIME += 1;
 	//--------------
 	int th = 256;				// Thread per Block.
@@ -78,13 +79,11 @@ int main(int argc,char **argv)
 
 	int i, Time;
 
-
 	MAX_TIME += 1;
 	int n  = (N < MAX_TIME) ? MAX_TIME : N;
 
 	int MemSize = N * sizeof(double);
 
-	double dt = 0.01;
 	double fluc_str = sqrt(2. * D * dt);
 
 	int *reset;
