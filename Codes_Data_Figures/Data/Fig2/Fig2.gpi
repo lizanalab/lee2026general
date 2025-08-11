@@ -1,0 +1,171 @@
+set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 8.50cm, 6.00cm
+#########################
+set output "Fig2.tex"
+#########################
+#########################
+Gray="#AC8A8A8A"
+Blue="#4C68DC"
+Red="#BB0412"
+Red2="#CF3E3A"
+
+Orange="#FF7F00"
+Green="#33A02C"
+
+OrangeTrans="#BCFF8800"
+BlueTrans="#8C4C68DC"
+Black = "#66000000"
+##############
+set label 999 "\\definecolor{MyOrange}{HTML}{FF7F00}" at screen -100,-100
+set label 999 "\\definecolor{MyGreen}{HTML}{33A02C}" at screen -100,-100
+set label 999 "\\definecolor{MyBlue}{HTML}{4C68DC}" at screen -100,-100
+#########################
+set style line 1 lt 1 pt 1  lc rgb Gray	lw 2.50  ps 1.50
+set style line 2 lt 1 pt 1	lc rgb Blue		lw 6.30  ps 1.50
+set style line 3 lt 1 pt 1  lc rgb Orange	lw 6.30  ps 1.50
+set style line 4 lt 1 pt 1  lc rgb Green	lw 5.90  ps 1.50
+
+set style line 5 lt 1 pt 1  lc rgb OrangeTrans	lw 6.0  ps 1.50
+set style line 6 lt 1 pt 1  lc rgb BlueTrans	lw 6.0  ps 1.50
+
+set style line 7 lt 1 pt 1  lc rgb Black	lw 6.0  ps 1.50 dashtype (8,6,0,0)
+
+
+###########################
+set multiplot layout 1,2
+set border front
+###########################
+set lmargin at screen 0.140
+set rmargin at screen 0.960
+###########################
+set tmargin at screen 0.975
+set bmargin at screen 0.582
+###########################
+###########################
+set yl "Position $x$" offset 0.70, 0.00
+unset xl
+set label "(a)" at graph 0.04, 0.90
+
+set tics front scale 0.8
+set ytics -3.0, 3 offset 0.3, 0.0 mirror
+set xtics ("" -2 2, "" 0 2, "" 2 2, "" 4 2, "" 6 2, "" 8 2, "" 10 2) offset 0.0, 0.35
+set xtics add ("" 1 1, "" 3 1, "" 5 1, "" 7 1, "" 9 1)
+set mytics 2
+set yr [-2.8:7.5]
+set xr [0.0:10.0]
+
+dr = 0.1
+
+set style rectangle fc lt -1 fs transparent solid 1.0 noborder front
+set object rect from 0.0, 0.0-dr to 10.0, 0.0+dr fc rgb Red2 front
+
+set border front
+unset key
+
+set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$x_{\\textrm{CM}}$}" at graph 0.73, 0.90
+
+set arrow from 6.7,6.3 to 7.1,6.3 nohead ls 2
+
+p	for [i=3:12] "./Fig2a.txt" u 1:i w l ti "" ls 1,\
+	"./Fig2a.txt" u 1:2 w l ti "" ls 2 lw 4
+unset arrow
+unset label
+
+unset yl
+unset xr
+unset yr
+unset ytics
+unset key
+unset object
+###########################
+set tmargin at screen 0.540
+set bmargin at screen 0.147
+###########################
+###########################
+set yl "Position" offset 0.70, 0.00
+
+set xl "Time $t$" offset 0.00, 1.10
+
+set label "(b)" at graph 0.04, 0.15
+
+set tics front scale 0.8
+set ytics 0.0, 1.0 offset 0.3, 0.0 mirror
+set xtics ("0" 0 2, "2" 2 2, "4" 4 2, "6" 6 2, "8" 8 2, "10" 10 2) offset 0.0, 0.35
+set xtics add ("" 1 1, "" 3 1, "" 5 1, "" 7 1, "" 9 1)
+set mytics 2
+
+set yr [0.0:3.0]
+set xr [0.0:10.0]
+
+dr = 0.02
+steady = 2.859515913010783
+
+set border front
+
+set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.24, 0.60
+set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle$}" at graph 0.24, 0.40
+set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$\\langle x_{\\textrm{CM}} \\rangle$}" at graph 0.20, 0.20
+set arrow from 1.8,1.84  to 2.1,1.84 nohead ls 4
+set arrow from 1.8,1.23  to 2.1,1.23 nohead ls 3
+set arrow from 1.45,0.61  to 1.75,0.61 nohead ls 2
+
+p	"./AveTrajZeta_N100.txt" u 1:2 w l ti "" ls 3,\
+	"./AveTrajCM_N100.txt" u 1:2 w l ti "" ls 2,\
+	"./Fig2b_Theor.txt" u 1:2 w l ti "" ls 4,\
+	steady w l ti "" ls 7
+unset arrow
+
+unset label
+
+unset yl
+unset xr
+unset yr
+unset ytics
+unset key
+unset object
+###########################
+#		Inset
+###########################
+set lmargin at screen 0.580
+set rmargin at screen 0.910
+set tmargin at screen 0.470
+set bmargin at screen 0.280
+###########################
+###########################
+set yl "\\small PDF" offset 2.60, 0.00
+set xl "\\small Position" offset 0.00, 1.50
+
+
+set tics front scale 0.8
+set ytics 0.0, 0.1 offset 0.7, 0.0 mirror
+set xtics ("0" 0 2, "5" 5 2, "10" 10 2) offset 0.0, 0.6
+set xtics add ("" 2.5 1, "" 7.5 1)
+set mytics 2
+
+set yr [0.0:0.2]
+set xr [-1:10]
+
+
+set border front
+set style fill solid 0.5 noborder
+set boxwidth 0.194
+
+p	"./Pg_N100.txt" u 1:2 w boxes ti "" ls 6,\
+	"./Pz_N100.txt" u 1:2 w boxes ti "" ls 5,\
+	"./Fig2b_inset_P.txt" u 1:2 w l ti "" ls 4 lw 3
+
+set parametric
+set trange [0.0:0.25]
+p	steady, t w l noti ls 7
+
+unset label
+
+unset yl
+unset xr
+unset yr
+unset ytics
+unset key
+unset object
+###########################
+###########################
+
+quit
