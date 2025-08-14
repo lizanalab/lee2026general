@@ -13,7 +13,7 @@ Green="#33A02C"
 
 OrangeTrans="#BCFF8800"
 BlueTrans="#8C4C68DC"
-Black = "#66000000"
+Black = "#000000"
 ##############
 set label 999 "\\definecolor{MyOrange}{HTML}{FF7F00}" at screen -100,-100
 set label 999 "\\definecolor{MyGreen}{HTML}{33A02C}" at screen -100,-100
