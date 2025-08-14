@@ -9,6 +9,9 @@ import scipy.special as spc
 import scipy.stats as st
 import matplotlib.pyplot as plt
 from tqdm import tqdm
+import warnings
+
+warnings.filterwarnings('error',category=RuntimeWarning)
 
 def fast_gumbel_r_pdf(x,loc,scale):
     # Gumbel distribution for safe exponenciation
@@ -16,12 +19,25 @@ def fast_gumbel_r_pdf(x,loc,scale):
     # filter |x|>30 for too small or too large, which could be replaced by additional epsilon factor 
 
     z=(x-loc)/(scale+1e-16) # Nan prevent
-    expz=np.where(z>30, 0, np.where(z<-30,np.exp(30),np.exp(-z)))
 
-    logpdf=z+expz
-    pdfz=np.where(logpdf>30, 0, np.where(logpdf<-30,np.exp(30),np.exp(-logpdf)/(scale+1e-16))) # now confined between 0 to exp(30) ~ 10^14
+    pdfz=np.empty_like(z)
+    mask_zero=(z>34) | (z<=3.6)
 
+    pdfz[mask_zero]=0
+
+    mask_eval=~mask_zero
+    zz=z[mask_eval]
+    pdfz[mask_eval]=np.exp(-zz-np.exp(-zz))
+
+    #pdfz=np.where( (z<=30) & (z>=-3.6), np.exp(-z-np.exp(-z))/(scale+1e-16),0) # now confined between 0 to exp(30) ~ 10^14
+    #pdfz=np.where( (z<=34) & (z>=-3.6), np.exp(-z-np.exp(-z))/(scale+1e-16),0) # now confined between 0 to exp(30) ~ 10^14
+    #expz=np.where(z>30, 0, np.where(z<-30,np.exp(30),np.exp(-z)))
+    #logpdf=z+expz
+    #pdfz=np.where(logpdf>30, 0, np.where(logpdf<-30,np.exp(30),np.exp(-logpdf)/(scale+1e-16))) # now confined between 0 to exp(30) ~ 10^14
+
+    #print(z[np.where(np.isnan(pdfz))[0][0]])
     return pdfz
+
 
 def Op_resetting_mat(tmax,k,xgrid,params,logeps=30,memmax=5000000,onfly=False):
     # eps is a boundary to deterimine no-resetting region with approximatly exp(-eps)<1e-16
