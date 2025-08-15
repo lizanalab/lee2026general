@@ -1,4 +1,4 @@
-set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 8.50cm, 6.00cm
+set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.80cm
 #########################
 set output "Fig3.tex"
 #########################
@@ -24,8 +24,10 @@ set style line 7 lt 1 pt 1  lc rgb Black	lw 5.00  ps 1.50 dashtype (7,4,0,4)
 ###########################
 set multiplot layout 2,2
 ###########################
-set tmargin at screen 0.960
-set bmargin at screen 0.595
+#set tmargin at screen 0.960
+#set bmargin at screen 0.595
+set tmargin at screen 0.975
+set bmargin at screen 0.582
 ###########################
 set lmargin at screen 0.140
 set rmargin at screen 0.490
@@ -46,7 +48,7 @@ set xtics format ""
 set xtics offset 0.0, 0.35 mirror
 set mxtics 1
 
-set yr [1.0:5.20]
+set yr [1.0:5.0]
 set xr [4.0:100000.0]
 
 set border front
@@ -60,9 +62,10 @@ p '+' u (3000):(2.5) w p noti ls 2,\
   '+' u (600):(1.65) w p noti ls 3
 unset arrow
 
-set label "$\\sim \\sqrt{\\ln n}$" at graph 0.213, 0.87
+set label "$\\sim \\sqrt{\\ln n}$" at graph 0.240, 0.86
 
-f(x) = (x>=1000.0) ? 1.49947*sqrt(log(x)/log(exp(1))) : NaN
+#f(x) = (x>=1000.0) ? 1.49947*sqrt(log(x)/log(exp(1))) : NaN
+f(x) = (x>=1000.0) ? 1.49*sqrt(log(x)/log(exp(1))) : NaN
 
 p	"./Theor_N.txt" u 1:2 w l ti "" ls 1,\
 	"./CalcZeta_N.txt" u 1:2 w p ti "" ls 2,\
@@ -101,7 +104,7 @@ set xr [0.001:10000]
 
 set border front
 
-set label "$\\sim \\sqrt{r}$" at graph 0.62, 0.62
+set label "$\\sim \\sqrt{r}$" at graph 0.68, 0.65
 #f(x) = (x>=30.00) ? 1.50*sqrt(x) : NaN
 f(x) = 3.0698109*sqrt(x)
 
@@ -127,8 +130,10 @@ unset ytics
 unset key
 ###########################
 ###########################
-set tmargin at screen 0.525
-set bmargin at screen 0.160
+#set tmargin at screen 0.525
+#set bmargin at screen 0.160
+set tmargin at screen 0.540
+set bmargin at screen 0.147
 ###########################
 set lmargin at screen 0.140
 set rmargin at screen 0.490
@@ -205,11 +210,11 @@ set xr [0.001:10000]
 
 set border front
 
-set label "$\\sim r^{-1}$" at graph 0.605, 0.46
+set label "$\\sim r^{-1}$" at graph 0.670, 0.400
 #f(x) = (x>=30.0) ? 1.4000/x : NaN
 f(x) = 0.35/x
 
-set label "$\\sim r^{-2}$" at graph 0.180, 0.850
+set label "$\\sim r^{-2}$" at graph 0.160, 0.850
 #g(x) = (x<=0.060 && x >= 0.000010) ? 0.200/(x**2) : NaN
 g(x) = 0.033337/(x**2)
 

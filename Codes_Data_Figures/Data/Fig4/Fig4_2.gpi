@@ -1,0 +1,141 @@
+set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 0.80 size 10.00cm, 4.00cm
+#########################
+set output "Fig4_2.tex"
+#########################
+SkyBlue = "#84E6FF"
+BluePurple = "#9FAFFF"
+Violet = "#A056D9"
+Purple = "#D663CC"
+
+SkyBlue2 = "#9A84E6FF"
+BluePurple2 = "#9A9FAFFF"
+Violet2 = "#9AA056D9"
+Purple2 = "#9AD663CC"
+
+Black = "#000000"
+Gray="#8C000000"
+
+Red="#DFBB0412"
+#########################
+set style line 1 lt 1 pt 7  lc rgb SkyBlue   	 lw 4.0  ps 0.40
+set style line 2 lt 1 pt 11 lc rgb BluePurple  	 lw 4.0  ps 0.50
+set style line 3 lt 1 pt 9  lc rgb Violet	 	 lw 4.0  ps 0.50
+set style line 4 lt 1 pt 13 lc rgb Purple	 	 lw 4.0  ps 0.45
+
+set style line 11 lt 1 pt 7  lc rgb SkyBlue2   	 lw 3.0  ps 0.40
+set style line 12 lt 1 pt 11 lc rgb BluePurple2  lw 3.0  ps 0.50
+set style line 13 lt 1 pt 9  lc rgb Violet2	 	 lw 3.0  ps 0.55
+set style line 14 lt 1 pt 13 lc rgb Purple2	 	 lw 3.0  ps 0.45
+
+set style line 7 lt 1 pt 1  lc rgb Black	lw 5.0  ps 1.50 dashtype (8,6,0,0)
+###########################
+set multiplot layout 2,1
+###########################
+set tmargin at screen 0.93
+set bmargin at screen 0.28
+###########################
+set lmargin at screen 0.150
+set rmargin at screen 0.540
+###########################
+set label "(a)" at graph 0.80, 0.85 front
+
+set yl "$P_s(\\zeta)$" offset 1.60, 0.00
+set xl "$\\zeta$" offset 0.00, 0.60
+
+set tics scale 0.8
+set ytics 0.0, 0.5 offset 0.32, 0.0
+set mytics 2
+set xtics -2.0, 2.0 offset 0.0, 0.23
+set mxtics 2
+
+set log y
+set yr [0.005:10]
+
+set format y ""
+set ytics ("$10^{-2}$" 0.01 2, "$10^{-1}$" 0.1 2, "$10^{0}$" 1 2,"$10^1$" 10 2) offset 0.7,0.0 mirror
+set ytics add ("" 0.01 1, "" 1 1, "" 100 1)
+
+unset key
+#
+#set object 1 rect from graph 0.0, 0.00 to graph 0.249, 1.00 fs solid 0.15 noborder fc rgb Red behind
+set object 1 rect from -2.0, 0.00 to 0.0, 10.00 fs solid 0.15 noborder fc rgb Red behind
+
+#
+#set xr [-2:6]
+set xr [-2.0:7.0]
+scv=3
+
+p  "./P_FP_r0.256_N10.txt" u ($0*0.05-10):1 w l ti "$(10, 0.256)$" ls 1,\
+   "./P_Simul_r0.256_N10.txt" u 1:2 every 3 w p ti "" ls 1,\
+   "./P_FP_r0.169_N100.txt" u ($0*0.05-10):1 w l ti "$(100, 0.169)$" ls 2,\
+   "./P_Simul_r0.169_N100.txt" u 1:2 every 3 w p ti "" ls 2,\
+   "./P_FP_r0.162_N1000.txt" u ($0*0.05-10):1 w l ti "$(1000, 0.162)$" ls 3,\
+   "./P_Simul_r0.162_N1000.txt" u 1:2 every 3 w p ti "" ls 3,\
+   "./P_Simul_r0.160_N10000.txt" u 1:2 every 10 w p ti "" ls 4,\
+
+
+#
+#
+unset label
+unset xl
+unset yl
+unset xr
+unset yr
+unset mytics
+unset log y
+unset ytics
+unset format y
+unset key
+unset object
+###########################
+set lmargin at screen 0.660
+set rmargin at screen 0.985
+###########################
+set label "(b)" at graph 0.80, 0.85 front
+
+set log x
+set yl "$P_a$" offset 3.40, 0.00
+
+unset xl
+set xl "$\\sigma^2_\\zeta / \\langle \\zeta\\rangle^2_s$" offset 0.00, 0.60
+
+set tics scale 0.8
+set ytics 0.50, 0.5 offset 0.32, 0.0 mirror
+set mytics 5
+
+set format x ""
+set xtics ("$10^{-2}$" 0.01 2, "$10^{-1}$" 0.1 2, "$10^0$" 1 2, "$10$" 10 2, "$10^2$" 100 2) offset 0.0, 0.23 mirror
+
+set yr [0.50:1.0]
+set xr [0.1:50.0]
+
+unset arrow
+set arrow from 0.134, 0.8015   to 0.225, 0.8015  nohead ls 1
+set arrow from 0.134, 0.7245   to 0.225, 0.7245  nohead ls 2
+set arrow from 0.134, 0.6515   to 0.225, 0.6515  nohead ls 3
+set arrow from 0.134, 0.5725   to 0.225, 0.5725  nohead ls 4
+
+set parametric
+p	3, t w l noti ls 7
+
+##########
+set key vertical Left at graph 0.186, 0.680 samplen 0.020 maxrows 4 spacing 0.95 width -5.5 maxcols 1
+
+p	"./Pa_FP_N10.txt" u 2:3 w l noti "" ls 1,\
+	"./Pa_Simul_N10.txt" u 2:3 w p ti "$10$" ls 1,\
+	"./Pa_FP_N100.txt" u 2:3 w l noti "" ls 2,\
+	"./Pa_Simul_N100.txt" u 2:3 w p ti "$10^2$" ls 2,\
+	"./Pa_FP_N1000.txt" u 2:3 w l noti "" ls 3,\
+	"./Pa_Simul_N1000.txt" u 2:3 w p ti "$10^3$" ls 3,\
+	"./Pa_Simul_N10000.txt" u 2:3 w p ti "$10^4$" ls 4,\
+
+unset label
+unset xl
+unset yl
+unset xr
+unset yr
+unset ytics
+unset key
+
+###########################
+quit
