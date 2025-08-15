@@ -53,13 +53,17 @@ set xr [4.0:100000.0]
 
 set border front
 
-set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.78, 0.55
-set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle_s$}" at graph 0.75, 0.35
+#set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.78, 0.55
+#set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle_s$}" at graph 0.75, 0.35
+#set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$\\langle x_\\textrm{CM} \\rangle$}" at graph 0.60, 0.15
+
+set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.78, 0.51
+set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle_s$}" at graph 0.75, 0.33
 set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$\\langle x_\\textrm{CM} \\rangle$}" at graph 0.60, 0.15
 
-set arrow from 3000,3.3 to 5000,3.3 nohead ls 1
-p '+' u (3000):(2.5) w p noti ls 2,\
-  '+' u (600):(1.65) w p noti ls 3
+set arrow from 3000,3.05 to 5500,3.05 nohead ls 1
+p '+' u (3000):(2.3) w p noti ls 2,\
+  '+' u (600):(1.58) w p noti ls 3
 unset arrow
 
 set label "$\\sim \\sqrt{\\ln n}$" at graph 0.240, 0.86
@@ -99,7 +103,8 @@ set format x ""
 set xtics ("" 0.0001 2,"" 0.01 2, "" 1 2, "" 100 2) offset 0.0, 0.36 mirror
 set xtics add ("" 0.001 1,"" 0.1 1, "" 10 1)
 
-set yr [0.001:500.0]
+#set yr [0.001:500.0]
+set yr [0.0025:350.0]
 set xr [0.001:10000]
 
 set border front
@@ -155,14 +160,14 @@ set mytics 10
 set format x ""
 set xtics 0.001, 10 offset 0.0, 0.36 mirror
 set xtics add ("$10^{1}$" 10, "$10^2$" 100, "$10^3$" 1000, "$10^4$" 10000, "$10^5$" 100000)
-#set mxtics 10
 
-set yr [0.1:1.50]
+#set yr [0.1:1.50]
+set yr [0.1:1.40]
 set xr [4.0:100000.0]
 
 set border front
 
-set label "$\\sim n^{-1}$" at graph 0.15, 0.780
+set label "$\\sim n^{-1}$" at graph 0.125, 0.825
 #f(x) = (x <= 18) ? 5.30 / x : NaN
 f(x) = 5.30 / x
 
@@ -205,7 +210,8 @@ set format x ""
 set xtics ("$10^{-4}$" 0.0001 2, "$10^{-2}$" 0.01 2, "$10^{0}$" 1 2, "$10^{2}$" 100 2, "$10^{4}$" 10000 2) offset 0.0, 0.36 mirror
 set xtics add ("0.001" 0.001 1,"" 0.1 1, "" 10 1, "" 1000 1, "" 100000 1)
 
-set yr [0.00001:100000.0]
+#set yr [0.00001:100000.0]
+set yr [0.00001:30000.0]
 set xr [0.001:10000]
 
 set border front
@@ -214,7 +220,7 @@ set label "$\\sim r^{-1}$" at graph 0.670, 0.400
 #f(x) = (x>=30.0) ? 1.4000/x : NaN
 f(x) = 0.35/x
 
-set label "$\\sim r^{-2}$" at graph 0.160, 0.850
+set label "$\\sim r^{-2}$" at graph 0.190, 0.830
 #g(x) = (x<=0.060 && x >= 0.000010) ? 0.200/(x**2) : NaN
 g(x) = 0.033337/(x**2)
 
