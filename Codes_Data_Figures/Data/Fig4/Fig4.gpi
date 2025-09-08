@@ -1,9 +1,8 @@
-set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 0.80 size 10.00cm, 4.00cm
+set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 0.80 size 10.00cm, 3.70cm
 #########################
 set output "Fig4.tex"
 #########################
-#SkyBlue = "#84E6FF"
-SkyBlue = "#64E0FF"
+SkyBlue = "#84E6FF"
 BluePurple = "#9FAFFF"
 Violet = "#A056D9"
 Purple = "#D663CC"
@@ -16,9 +15,7 @@ Purple2 = "#9AD663CC"
 Black = "#000000"
 Gray="#8C000000"
 
-#Red="#DFBB0412"
-Red="#E2CB0412"
-
+Red="#DFBB0412"
 #########################
 set style line 1 lt 1 pt 7  lc rgb SkyBlue   	 lw 4.0  ps 0.40
 set style line 2 lt 1 pt 11 lc rgb BluePurple  	 lw 4.0  ps 0.50
@@ -37,8 +34,8 @@ set multiplot layout 2,1
 set tmargin at screen 0.93
 set bmargin at screen 0.28
 ###########################
-set lmargin at screen 0.150
-set rmargin at screen 0.510
+set lmargin at screen 0.140
+set rmargin at screen 0.490
 ###########################
 set label "(a)" at graph 0.80, 0.85 front
 
@@ -74,7 +71,7 @@ p  "./P_FP_r0.256_N10.txt" u ($0*0.05-10):1 w l ti "$(10, 0.256)$" ls 1,\
    "./P_Simul_r0.169_N100.txt" u 1:2 every 3 w p ti "" ls 2,\
    "./P_FP_r0.162_N1000.txt" u ($0*0.05-10):1 w l ti "$(1000, 0.162)$" ls 3,\
    "./P_Simul_r0.162_N1000.txt" u 1:2 every 3 w p ti "" ls 3,\
-   "./P_Simul_r0.160_N10000.txt" u 1:2 every 10 w p ti "" ls 4,\
+#   "./P_Simul_r0.160_N10000.txt" u 1:2 every 10 w p ti "" ls 4,\
 
 
 #
@@ -91,8 +88,8 @@ unset format y
 unset key
 unset object
 ###########################
-set lmargin at screen 0.625
-set rmargin at screen 0.985
+set lmargin at screen 0.620
+set rmargin at screen 0.970
 ###########################
 set label "(b)" at graph 0.80, 0.85 front
 
@@ -112,17 +109,23 @@ set xtics ("$10^{-2}$" 0.01 2, "$10^{-1}$" 0.1 2, "$10^0$" 1 2, "$10$" 10 2, "$1
 set yr [0.50:1.0]
 set xr [0.1:50.0]
 
+#set key vertical Left at graph 0.186, 0.680 samplen 0.020 maxrows 4 spacing 0.95 width -5.5 maxcols 1
+#unset arrow
+#set arrow from 0.134, 0.8015   to 0.225, 0.8015  nohead ls 1
+#set arrow from 0.134, 0.7245   to 0.225, 0.7245  nohead ls 2
+#set arrow from 0.134, 0.6515   to 0.225, 0.6515  nohead ls 3
+#set arrow from 0.134, 0.5725   to 0.225, 0.5725  nohead ls 4
+
+set key vertical Left at graph 0.185, 0.590 samplen 0.050 maxrows 4 spacing 1.0 width -5.5 maxcols 1
 unset arrow
-set arrow from 0.134, 0.8015   to 0.225, 0.8015  nohead ls 1
-set arrow from 0.134, 0.7245   to 0.225, 0.7245  nohead ls 2
-set arrow from 0.134, 0.6515   to 0.225, 0.6515  nohead ls 3
-set arrow from 0.134, 0.5725   to 0.225, 0.5725  nohead ls 4
+set arrow from 0.141, 0.7510   to 0.225, 0.7510  nohead ls 1
+set arrow from 0.141, 0.6630   to 0.225, 0.6630  nohead ls 2
+set arrow from 0.141, 0.5760   to 0.225, 0.5760  nohead ls 3
 
 set parametric
 p	3, t w l noti ls 7
 
 ##########
-set key vertical Left at graph 0.178, 0.680 samplen 0.020 maxrows 4 spacing 0.95 width -5.5 maxcols 1
 
 p	"./Pa_FP_N10.txt" u 2:3 w l noti "" ls 1,\
 	"./Pa_Simul_N10.txt" u 2:3 w p ti "$10$" ls 1,\
@@ -130,7 +133,7 @@ p	"./Pa_FP_N10.txt" u 2:3 w l noti "" ls 1,\
 	"./Pa_Simul_N100.txt" u 2:3 w p ti "$10^2$" ls 2,\
 	"./Pa_FP_N1000.txt" u 2:3 w l noti "" ls 3,\
 	"./Pa_Simul_N1000.txt" u 2:3 w p ti "$10^3$" ls 3,\
-	"./Pa_Simul_N10000.txt" u 2:3 w p ti "$10^4$" ls 4,\
+#	"./Pa_Simul_N10000.txt" u 2:3 w p ti "$10^4$" ls 4,\
 
 unset label
 unset xl

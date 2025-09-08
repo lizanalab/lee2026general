@@ -78,8 +78,6 @@ int main(int argc,char **argv)
 	unsigned int Seed = time(NULL) + Ens;
 
 	int i, Time;
-
-	MAX_TIME += 1;
 	int n  = (N < MAX_TIME) ? MAX_TIME : N;
 
 	int MemSize = N * sizeof(double);

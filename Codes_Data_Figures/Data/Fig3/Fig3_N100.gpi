@@ -1,0 +1,236 @@
+set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.00cm
+#########################
+set output "Fig3_N100.tex"
+#########################
+Gray="#AC8A8A8A"
+Blue="#4C68DC"
+Red="#BB0412"
+Red2="#CF3E3A"
+
+Orange="#FF7F00"
+Green="#33A02C"
+
+OrangeTrans="#ACFF8800"
+BlueTrans="#AC4C68DC"
+Black = "#66000000"
+##############
+set style line 1 lt 1 pt 1   lc rgb Green	lw 7.0  ps 1.50
+set style line 2 lt 1 pt 6   lc rgb Orange	lw 4.50  ps 0.60
+set style line 3 lt 1 pt 12  lc rgb Blue	lw 4.50  ps 0.60
+
+#set style line 7 lt 1 pt 1  lc rgb Black	lw 9.00  ps 1.50 dashtype (7,4,0,4)
+set style line 7 lt 1 pt 1  lc rgb Black	lw 4.00  ps 1.50 dashtype (7,4,0,4)
+
+###########################
+set multiplot layout 2,2
+###########################
+set tmargin at screen 0.975
+set bmargin at screen 0.582
+###########################
+set lmargin at screen 0.140
+set rmargin at screen 0.490
+###########################
+###########################
+set logscale x
+###########################
+set yl "$\\langle\\zeta \\rangle_s$" offset 0.35, 0.00
+unset xl
+
+set tics scale 0.8
+set label "(a)" at graph 0.05, 0.85
+
+set ytics 0.0, 1.0 offset 0.7, 0.0 mirror
+set mytics 2
+
+#set xtics format ""
+#set xtics offset 0.0, 0.35 mirror
+#set mxtics 1
+
+set format x ""
+set xtics ("" 10 2, "" 1000 2, "" 100000 2) offset 0.0, 0.36 mirror
+set xtics add ("" 100 1, "" 10000 1)
+
+set yr [1.0:5.20]
+set xr [4.0:100000.0]
+
+set border front
+
+set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.78, 0.55
+set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle_s$}" at graph 0.75, 0.35
+set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$\\langle x_\\textrm{CM} \\rangle$}" at graph 0.60, 0.15
+
+set arrow from 3000,3.3 to 5000,3.3 nohead ls 1
+p '+' u (3000):(2.5) w p noti ls 2,\
+  '+' u (600):(1.65) w p noti ls 3
+unset arrow
+
+set label "$\\sim \\sqrt{\\ln n}$" at graph 0.213, 0.87
+
+f(x) = (x>=1000.0) ? 1.49947*sqrt(log(x)) : NaN
+
+p	"./Theor_N.txt" u 1:2 w l ti "" ls 1,\
+	"./CalcZeta_N.txt" u 1:2 w p ti "" ls 2,\
+	"./CalcGroup_N.txt" u 1:2 w p ti "" ls 3,\
+	f(x) w l noti ls 7
+
+
+unset label
+unset yl
+unset xr
+unset yr
+unset xtics
+unset ytics
+unset key
+unset object
+###########################
+set lmargin at screen 0.620
+set rmargin at screen 0.970
+###########################
+###########################
+set label "(b)" at graph 0.05, 0.85
+set logscale y
+
+set tics scale 0.8
+unset mytics
+set format y ""
+set ytics ("$10^{-4}$" 0.0001 2,"$10^{-2}$" 0.01 2, "$10^0$" 1 2, "$10^2$" 100 2) offset 0.7,0.0 mirror
+set ytics add ("" 0.00001 1,"" 0.001 1, "" 0.1 1, "" 10 1)
+
+set format x ""
+set xtics ("" 0.0001 2, "" 1 2, "" 10000 2) offset 0.0, 0.36 mirror
+set xtics add ("" 0.001 1, "" 0.01 1, "" 0.1 1, "" 10 1, "" 100 1, "" 1000 1)
+
+set yr [0.0004:500.0]
+set xr [0.0001:10000]
+
+set border front
+
+set label "$\\sim \\sqrt{r}$" at graph 0.62, 0.62
+#f(x) = (x>=30.00) ? 1.50*sqrt(x) : NaN
+f(x) = 4.0*sqrt(x)
+
+set label "$\\sim r$" at graph 0.19, 0.15
+#g(x) = (x<=0.140) ? 1.10*x : NaN
+g(x) = 4.0*x
+
+
+p	"./N100/Theor_r.txt" u 1:2 w l ti "" ls 1,\
+	"./N100/CalcZeta_r.txt" u 1:2 w p ti "" ls 2,\
+	"./N100/CalcGroup_r.txt" u 1:2 w p ti "" ls 3,\
+	f(x) w l noti ls 7,\
+	g(x) w l noti ls 7
+
+
+unset label
+unset xl
+unset yl
+unset xr
+unset yr
+unset xtics
+unset ytics
+unset key
+###########################
+###########################
+set tmargin at screen 0.540
+set bmargin at screen 0.147
+###########################
+set lmargin at screen 0.140
+set rmargin at screen 0.490
+###########################
+###########################
+set label "(c)" at graph 0.80, 0.85
+set yl "$\\sigma^2_\\zeta / \\langle \\zeta \\rangle^2_s$" offset 3.50, 0.00
+
+set xl "$n$" offset 0.00, 1.10
+
+set logscale y
+
+set tics scale 0.8
+
+set ytics 0.1, 10 offset 0.7, 0.0 mirror
+set ytics add ("$10^{-1}$" 0.1,  "$10^0$" 1, "$10^1$" 10)
+set mytics 10
+
+set format x ""
+set xtics 0.001, 10 offset 0.0, 0.36 mirror
+set xtics ("$10^1$" 10 2, "$10^3$" 1000 2, "$10^5$" 100000 2) offset 0.0, 0.36 mirror
+set xtics add ("" 100 1, "" 10000 1)
+#set mxtics 10
+
+set yr [0.1:1.50]
+set xr [4.0:100000.0]
+
+set border front
+
+set label "$\\sim n^{-1}$" at graph 0.15, 0.780
+#f(x) = (x <= 18) ? 5.30 / x : NaN
+f(x) = 5.30 / x
+
+#g(x) = (x > 800) ? 0.350 : NaN
+g(x) = 0.3897
+
+p	"./Theor_N.txt" u 1:($3/$2**2) w l ti "" ls 1,\
+	"./CalcZeta_N.txt" u 1:($3/$2**2) w p ti "" ls 2,\
+	"./CalcGroup_N.txt" u 1:($3/$2**2) w p ti "" ls 3,\
+	f(x) w l noti ls 7 ,\
+	g(x) w l noti ls 7 
+
+
+unset yl
+unset xr
+unset yr
+unset xtics
+unset ytics
+unset key
+unset object
+unset label
+###########################
+###########################
+set lmargin at screen 0.620
+set rmargin at screen 0.970
+###########################
+set label "(d)" at graph 0.80, 0.85
+unset yl
+set xl "$r$" offset 0.00, 1.10
+set logscale y
+
+set tics scale 0.8
+
+set format y ""
+set ytics ("$10^{-4}$" 0.0001 2, "$10^{0}$" 1 2, "$10^4$" 10000 2) offset 0.7, 0.0 mirror
+set ytics add ("" 0.00001 1, "" 0.001 1, "" 0.01 1, "" 0.1 1, "" 10 1, "" 100 1, "" 1000 1, "" 100000 1)
+
+set format x ""
+set xtics ("$10^{-4}$" 0.0001 2, "$10^{0}$" 1 2, "$10^{4}$" 10000 2) offset 0.0, 0.36 mirror
+set xtics add ("" 0.001 1, "" 0.01 1, "" 0.1 1, "" 10 1, "" 100 1, "" 1000 1)
+
+set yr [0.00001:200000.0]
+set xr [0.0001:10000]
+
+set border front
+
+set label "$\\sim r^{-1}$" at graph 0.605, 0.46
+#f(x) = (x>=30.0) ? 1.4000/x : NaN
+f(x) = 0.15/x
+
+set label "$\\sim r^{-2}$" at graph 0.180, 0.850
+#g(x) = (x<=0.060 && x >= 0.000010) ? 0.200/(x**2) : NaN
+g(x) = 0.0015/(x**2)
+
+
+p	"./N100/Theor_r.txt" u 1:($3/$2**2) w l ti "" ls 1,\
+	"./N100/CalcZeta_r.txt" u 1:($3/$2**2) w p ti "" ls 2,\
+	"./N100/CalcGroup_r.txt" u 1:($3/$2**2) w p ti "" ls 3,\
+	f(x) w l noti ls 7 ,\
+	g(x) w l noti ls 7 
+
+unset label
+unset xl
+unset yl
+unset xr
+unset yr
+unset xtics
+unset ytics
+unset key
+###########################
+quit

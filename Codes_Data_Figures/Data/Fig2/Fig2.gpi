@@ -1,4 +1,6 @@
-set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.80cm
+#set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.80cm
+set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.00cm
+
 #########################
 set output "Fig2.tex"
 #########################
