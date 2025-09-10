@@ -50,7 +50,8 @@ set format x ""
 set xtics ("" 10 2, "" 1000 2, "" 100000 2) offset 0.0, 0.36 mirror
 set xtics add ("" 100 1, "" 10000 1)
 
-set yr [1.0:5.20]
+#set yr [1.0:5.20]
+set yr [1.0:5.00]
 set xr [4.0:100000.0]
 
 set border front
