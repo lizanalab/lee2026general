@@ -31,8 +31,8 @@ set style line 7 lt 1 pt 1  lc rgb Black	lw 5.0  ps 1.50 dashtype (8,6,0,0)
 ###########################
 set multiplot layout 2,1
 ###########################
-set tmargin at screen 0.93
-set bmargin at screen 0.28
+set tmargin at screen 0.94
+set bmargin at screen 0.29
 ###########################
 set lmargin at screen 0.140
 set rmargin at screen 0.490
@@ -104,7 +104,7 @@ set ytics 0.50, 0.5 offset 0.32, 0.0 mirror
 set mytics 5
 
 set format x ""
-set xtics ("$10^{-2}$" 0.01 2, "$10^{-1}$" 0.1 2, "$10^0$" 1 2, "$10$" 10 2, "$10^2$" 100 2) offset 0.0, 0.23 mirror
+set xtics ("$10^{-2}$" 0.01 2, "$10^{-1}$" 0.1 2, "$10^0$" 1 2, "$10^1$" 10 2, "$10^2$" 100 2) offset 0.0, 0.23 mirror
 
 set yr [0.50:1.0]
 set xr [0.1:50.0]
