@@ -75,7 +75,7 @@ int main(int argc,char **argv)
 		//--------------
 	}
 	//--------------
-	sprintf(s_st, "./GroupC/r%.2le_%d.txt", r, run);
+	sprintf(s_st, "./GroupC/r%.2le.txt", r);
 	st = fopen(s_st, "a");
 	x_cm = 0.;
 	for(i = 0; i < N; i++){ x_cm += x[i]; }
