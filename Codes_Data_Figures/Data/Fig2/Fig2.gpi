@@ -1,6 +1,4 @@
-#set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.80cm
 set term cairolatex color standalone pdf font "ptm, bx, it, 20pt" fontscale 1.0 size 10.00cm, 6.00cm
-
 #########################
 set output "Fig2.tex"
 #########################
@@ -15,19 +13,19 @@ Green="#33A02C"
 
 OrangeTrans="#BCFF8800"
 BlueTrans="#8C4C68DC"
-Black = "#000000"
+Black = "#66000000"
 ##############
 set label 999 "\\definecolor{MyOrange}{HTML}{FF7F00}" at screen -100,-100
 set label 999 "\\definecolor{MyGreen}{HTML}{33A02C}" at screen -100,-100
 set label 999 "\\definecolor{MyBlue}{HTML}{4C68DC}" at screen -100,-100
 #########################
 set style line 1 lt 1 pt 1  lc rgb Gray	lw 2.50  ps 1.50
-set style line 2 lt 1 pt 12	lc rgb Blue		lw 4.50  ps 0.60
-set style line 3 lt 1 pt 6  lc rgb Orange	lw 4.50  ps 0.60
+set style line 2 lt 1 pt 1	lc rgb Blue		lw 6.30  ps 1.50
+set style line 3 lt 1 pt 1  lc rgb Orange	lw 6.30  ps 1.50
 set style line 4 lt 1 pt 1  lc rgb Green	lw 5.90  ps 1.50
 
-set style line 5 lt 1 pt 6  lc rgb OrangeTrans	lw 6.0  ps 1.50
-set style line 6 lt 1 pt 12 lc rgb BlueTrans	lw 6.0  ps 1.50
+set style line 5 lt 1 pt 1  lc rgb OrangeTrans	lw 6.0  ps 1.50
+set style line 6 lt 1 pt 1  lc rgb BlueTrans	lw 6.0  ps 1.50
 
 set style line 7 lt 1 pt 1  lc rgb Black	lw 6.0  ps 1.50 dashtype (8,6,0,0)
 
@@ -43,10 +41,9 @@ set tmargin at screen 0.975
 set bmargin at screen 0.582
 ###########################
 ###########################
-set yl "Position $x$" offset 0.70, 0.00
+set yl "Position" offset 0.70, 0.00
 unset xl
-set label "(a)" at graph 0.02, 0.90
-set label "$n=10$" at 1.67, 6.4
+set label "(a)" at graph 0.04, 0.90
 
 set tics front scale 0.8
 set ytics -3.0, 3 offset 0.3, 0.0 mirror
@@ -85,10 +82,10 @@ set bmargin at screen 0.147
 ###########################
 ###########################
 set yl "Position" offset 0.70, 0.00
+
 set xl "Time $t$" offset 0.00, 1.10
 
 set label "(b)" at graph 0.04, 0.15
-set label "$n=100$" at 1.67, 2.05
 
 set tics front scale 0.8
 set ytics 0.0, 1.0 offset 0.3, 0.0 mirror
@@ -104,15 +101,15 @@ steady = 2.859515913010783
 
 set border front
 
-set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.24, 0.50
-set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle$}" at graph 0.24, 0.34
-set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$\\langle x_{\\textrm{CM}} \\rangle$}" at graph 0.20, 0.18
-set arrow from 1.8,1.53  to 2.1,1.53 nohead ls 4
-p '+' u (1.95):(1.03) w p noti ls 3,\
-  '+' u (1.60):(0.52) w p noti ls 2
+set label "\\definecolor{MyGreen}{HTML}{33A02C}\\textcolor{MyGreen}{FP}" at graph 0.24, 0.60
+set label "\\definecolor{MyOrange}{HTML}{FF7F00}\\textcolor{MyOrange}{$\\langle \\zeta \\rangle$}" at graph 0.24, 0.40
+set label "\\definecolor{MyBlue}{HTML}{4C68DC}\\textcolor{MyBlue}{$\\langle x_{\\textrm{CM}} \\rangle$}" at graph 0.20, 0.20
+set arrow from 1.8,1.84  to 2.1,1.84 nohead ls 4
+set arrow from 1.8,1.23  to 2.1,1.23 nohead ls 3
+set arrow from 1.45,0.61  to 1.75,0.61 nohead ls 2
 
-p	"./AveTrajZeta_N100.txt" u 1:2 every 18 w p ti "" ls 3,\
-	"./AveTrajCM_N100.txt" u 1:2 every 18 w p ti "" ls 2,\
+p	"./AveTrajZeta_N100.txt" u 1:2 w l ti "" ls 3,\
+	"./AveTrajCM_N100.txt" u 1:2 w l ti "" ls 2,\
 	"./Fig2b_Theor.txt" u 1:2 w l ti "" ls 4,\
 	steady w l ti "" ls 7
 unset arrow
@@ -128,10 +125,10 @@ unset object
 ###########################
 #		Inset
 ###########################
-set lmargin at screen 0.570
-set rmargin at screen 0.900
-set tmargin at screen 0.460
-set bmargin at screen 0.270
+set lmargin at screen 0.580
+set rmargin at screen 0.910
+set tmargin at screen 0.470
+set bmargin at screen 0.280
 ###########################
 ###########################
 set yl "\\small PDF" offset 2.60, 0.00
